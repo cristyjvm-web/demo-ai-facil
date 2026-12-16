@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <title>Oportunidad por distrito | AI Fácil</title>
+  <style>
+    /* Estilos del dashboard, sin dependencias externas. */
+    :root{color-scheme:light;--ink:#162b3c;--muted:#526779;--navy:#102a43;--teal:#087e8b;--line:#d7e1e8;--bg:#f2f6f8;--red:#b42332}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}main{width:min(1120px,calc(100% - 40px));margin:auto;padding:38px 0 28px}
+    .hero{background:var(--navy);color:#fff;padding:32px clamp(20px,5vw,48px);border-radius:20px;margin-bottom:24px}.eyebrow{margin:0 0 8px;color:#b7e6e9;font-weight:700;font-size:.83rem;letter-spacing:.08em;text-transform:uppercase}h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;margin:0;max-width:760px}.hero p:last-child{color:#e1edf3;max-width:760px;margin:14px 0 0;font-size:1.04rem}
+    .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.metric,.section{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 4px 16px #102a430a}.metric{padding:20px;border-top:4px solid var(--teal)}.metric.red{border-top-color:var(--red)}.metric-label{color:var(--muted);font-size:.92rem;font-weight:650}.metric-value{display:block;font-size:clamp(1.65rem,3vw,2.2rem);font-weight:750;line-height:1.15;margin-top:9px;font-variant-numeric:tabular-nums}
+    .section{padding:24px;margin:22px 0}.section h2{font-size:1.25rem;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 18px;font-size:.94rem}
+    #chart{display:grid;gap:12px}.bar-row{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) auto;align-items:center;gap:12px}.bar-name{font-weight:650;font-size:.92rem}.bar-track{height:18px;background:#e8eef2;border-radius:99px;overflow:hidden}.bar-fill{height:100%;background:var(--red);border-radius:99px;min-width:2px}.bar-value{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem;min-width:70px;text-align:right}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0}.toolbar label{font-weight:650}.toolbar select{font:inherit;color:var(--ink);background:#fff;border:1px solid #8297a7;border-radius:8px;padding:9px 34px 9px 11px;min-width:150px}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:680px;font-size:.92rem}th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}th{background:#edf3f6;color:#263f52;font-size:.84rem;white-space:nowrap}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#f7fafb}.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;font-weight:700;white-space:nowrap}.badge-1{color:#861b27;background:#fdebed}.badge-2{color:#694800;background:#fff4d6}.badge-3{color:#10563a;background:#e3f5eb}.empty{padding:20px;text-align:center;color:var(--muted)}
+    .notice{padding:14px 16px;border-radius:10px;background:#fff4d6;color:#59420a;border:1px solid #ead89a}.notice.error{background:#fdebed;color:#861b27;border-color:#efb7be}.notice[hidden]{display:none}.loading{color:var(--muted)}footer{color:#40576a;font-size:.9rem;padding:4px 4px 20px}footer p{margin:6px 0}.source{font-weight:700;color:#263f52}.mobile-hint{display:none;color:var(--muted);font-size:.82rem;margin:0 0 8px}
+    @media(max-width:700px){main{width:min(100% - 28px,600px);padding-top:18px}.hero{border-radius:14px;padding:26px 22px}.metrics{grid-template-columns:1fr;gap:10px}.metric{padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}.metric-value{margin:0;text-align:right}.section{padding:18px 16px;margin:16px 0}.bar-row{grid-template-columns:minmax(90px,1.1fr) minmax(45px,1fr) auto;gap:8px}.bar-name{font-size:.82rem}.bar-value{min-width:58px;font-size:.8rem}.mobile-hint{display:block}.toolbar{align-items:flex-start;flex-direction:column}.toolbar select{width:100%}}
+    @media(max-width:380px){main{width:calc(100% - 24px)}.hero{padding:22px 18px}.bar-row{grid-template-columns:minmax(78px,1fr) minmax(34px,.8fr) auto;gap:6px}.bar-name{font-size:.76rem}.bar-value{min-width:53px;font-size:.75rem}.bar-track{height:15px}.metric-label{font-size:.85rem}.metric-value{font-size:1.55rem}}
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <p class="eyebrow">AI Fácil · Lima Metropolitana y Callao</p>
+      <h1>¿Dónde está el público potencial de AI Fácil?</h1>
+      <p>Explora la oportunidad por distrito comparando público potencial, clientes actuales y penetración; el semáforo destaca dónde hay más espacio para crecer.</p>
+    </header>
+    <section aria-label="Indicadores principales"><div class="metrics">
+      <article class="metric"><span class="metric-label">Público potencial total</span><strong class="metric-value" id="total-publico">—</strong></article>
+      <article class="metric"><span class="metric-label">Clientes totales</span><strong class="metric-value" id="total-clientes">—</strong></article>
+      <article class="metric red"><span class="metric-label">Distritos en semáforo rojo</span><strong class="metric-value" id="total-rojos">—</strong></article>
+    </div></section>
+    <section class="section" aria-labelledby="chart-title">
+      <h2 id="chart-title">10 distritos rojos con mayor público potencial</h2>
+      <p class="sub">Ordenados de mayor a menor público potencial. Rojo = oportunidad (tercil 1).</p>
+      <div id="chart" aria-live="polite"><p class="loading">Cargando datos…</p></div>
+    </section>
+    <section class="section" aria-labelledby="table-title">
+      <h2 id="table-title">Oportunidad por distrito</h2>
+      <p class="sub">La tabla se ordena por penetración, de menor a mayor.</p>
+      <div class="toolbar"><label for="provincia">Filtrar por provincia</label><select id="provincia"><option value="">Todas</option><option value="Lima">Lima</option><option value="Callao">Callao</option></select></div>
+      <p class="mobile-hint">Desliza la tabla horizontalmente para ver todas las columnas.</p>
+      <div class="table-wrap"><table><thead><tr><th>Distrito</th><th>Provincia</th><th class="num">Público potencial</th><th class="num">Clientes</th><th class="num">Penetración por 10 mil</th><th>Semáforo</th></tr></thead><tbody id="districts"><tr><td colspan="6" class="empty">Cargando datos…</td></tr></tbody></table></div>
+    </section>
+    <div id="status" class="notice" role="status" hidden></div>
+    <footer>
+      <p class="source">Fuente: Censos Nacionales de Población y Vivienda 2025, INEI.</p>
+      <p>Los clientes son sintéticos.</p>
+      <p>Supuesto de público potencial: población de 15 años a más multiplicada por el porcentaje de hogares con internet fijo.</p>
+      <p>Semáforo según tercil: 1 = 🔴 oportunidad, 2 = 🟡 por reforzar, 3 = 🟢 cubierto.</p>
+    </footer>
+  </main>
+  <!-- Carga config.js sin copiar la clave publicable a este HTML. -->
+  <script src="./config.js"></script>
+  <script>
+    // config.js define SUPABASE_URL y SUPABASE_KEY.
+    const numberFormat=new Intl.NumberFormat('es-PE',{maximumFractionDigits:2});
+    const integerFormat=new Intl.NumberFormat('es-PE',{maximumFractionDigits:0});
+    let rows=[];
+    const $=(id)=>document.getElementById(id);
+    const showError=(message)=>{const box=$('status');box.textContent=message;box.classList.add('error');box.hidden=false;};
+    const semaforo=(tercil)=>({1:['🔴','Oportunidad'],2:['🟡','Por reforzar'],3:['🟢','Cubierto']})[Number(tercil)]||['⚪','Sin clasificar'];
+    // Escapa valores recibidos antes de incorporarlos a la tabla.
+    function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,(char)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
+    function renderTable(){
+      const province=$('provincia').value;
+      const filtered=rows.filter((row)=>!province||row.provincia===province).sort((a,b)=>(Number(a.penetracion_x10mil)||0)-(Number(b.penetracion_x10mil)||0));
+      $('districts').innerHTML=filtered.length?filtered.map((row)=>{const [icon,label]=semaforo(row.tercil);return `<tr><td>${escapeHtml(row.distrito)}</td><td>${escapeHtml(row.provincia)}</td><td class="num">${integerFormat.format(Number(row.publico_potencial)||0)}</td><td class="num">${integerFormat.format(Number(row.clientes)||0)}</td><td class="num">${numberFormat.format(Number(row.penetracion_x10mil)||0)}</td><td><span class="badge badge-${Number(row.tercil)}">${icon} ${label}</span></td></tr>`;}).join(''):'<tr><td colspan="6" class="empty">No hay distritos para esta provincia.</td></tr>';
+    }
+    function renderChart(){
+      const reds=rows.filter((row)=>Number(row.tercil)===1).sort((a,b)=>(Number(b.publico_potencial)||0)-(Number(a.publico_potencial)||0)).slice(0,10);
+      const max=Math.max(1,...reds.map((row)=>Number(row.publico_potencial)||0));
+      $('chart').innerHTML=reds.length?reds.map((row)=>{const value=Number(row.publico_potencial)||0;const width=Math.max(1,value/max*100);return `<div class="bar-row"><span class="bar-name">${escapeHtml(row.distrito)}</span><div class="bar-track" role="img" aria-label="${escapeHtml(row.distrito)}: ${integerFormat.format(value)} personas"><div class="bar-fill" style="width:${width}%"></div></div><span class="bar-value">${integerFormat.format(value)}</span></div>`;}).join(''):'<p class="empty">La vista no contiene distritos clasificados en rojo.</p>';
+    }
+    async function loadData(){
+      try{
+        const url=typeof SUPABASE_URL==='undefined'?'':SUPABASE_URL;
+        const key=typeof SUPABASE_KEY==='undefined'?'':SUPABASE_KEY;
+        if(!/^https:\/\//i.test(url)||!key)throw new Error('No se encontró la configuración de Supabase. Comprueba config.js.');
+        // La clave publicable va en apikey. No es un JWT para Authorization: Bearer.
+        const response=await fetch(`${url.replace(/\/$/,'')}/rest/v1/oportunidad_distrito?select=*`,{headers:{apikey:key}});
+        if(!response.ok){
+          const body=await response.text();
+          let info={};try{info=JSON.parse(body);}catch{}
+          const code=response.headers.get('sb-error-code')||info.code||'';
+          const reason=info.message||info.msg||body||'Sin detalle adicional.';
+          if(code==='42501'||reason.includes('permission denied for view'))throw new Error('Permiso insuficiente para esta vista con security_invoker. El rol anon necesita SELECT en la vista y en sus tablas base: public.distritos y public.clientes.');
+          if(response.status===401)throw new Error(`Supabase rechazó la clave (401${code?` · ${code}`:''}): ${reason} Comprueba que URL y clave sean del mismo proyecto y que la clave publicable esté activa.`);          throw new Error(`Supabase respondió ${response.status}${code?` · ${code}`:''}: ${reason}`);
+        }
+        const data=await response.json();
+        if(!Array.isArray(data))throw new Error('La vista devolvió un formato inesperado.');
+        rows=data;
+        $('total-publico').textContent=integerFormat.format(rows.reduce((sum,row)=>sum+(Number(row.publico_potencial)||0),0));
+        $('total-clientes').textContent=integerFormat.format(rows.reduce((sum,row)=>sum+(Number(row.clientes)||0),0));
+        $('total-rojos').textContent=integerFormat.format(rows.filter((row)=>Number(row.tercil)===1).length);
+        renderChart();renderTable();
+      }catch(error){
+        $('chart').innerHTML='<p class="empty">No se pudieron cargar los datos.</p>';
+        $('districts').innerHTML='<tr><td colspan="6" class="empty">No se pudieron cargar los datos.</td></tr>';
+        const detail=error instanceof TypeError?'No se pudo conectar con Supabase. Comprueba internet, la URL del proyecto y el acceso a la vista con la clave publicable.':(error.message||'Error de conexión.');
+        showError(detail);
+      }
+    }
+    $('provincia').addEventListener('change',renderTable);
+    loadData();
+  </script>
+</body>
+</html>
